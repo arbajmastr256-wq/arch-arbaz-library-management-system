@@ -1,0 +1,64 @@
+{% extends "base_admin.html" %}
+{% block title %}Search - LibraryMS{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4"><i class="bi bi-search me-2"></i>Search</h4>
+<form class="mb-4" method="get">
+  <div class="input-group" style="max-width:560px">
+    <input class="form-control form-control-lg" name="q" placeholder="Search by book name, author, ISBN, category or student name..." value="{{ q }}" autofocus>
+    <button class="btn btn-primary btn-lg"><i class="bi bi-search"></i> Search</button>
+  </div>
+</form>
+
+{% if q %}
+<h6 class="text-muted">Results for "{{ q }}"</h6>
+
+<div class="card border-0 shadow-sm mb-4">
+  <div class="card-header bg-white fw-semibold">Books ({{ results.books|length }})</div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead><tr><th>Title</th><th>Author</th><th>ISBN</th><th>Category</th><th>Available</th></tr></thead>
+      <tbody>
+      {% for b in results.books %}
+        <tr><td>{{ b.title }}</td><td>{{ b.author }}</td><td><code>{{ b.isbn or '-' }}</code></td>
+            <td>{{ b.category_name }}</td><td>{{ b.available }} / {{ b.total_copies }}</td></tr>
+      {% else %}<tr><td colspan="5" class="text-center text-muted py-3">No matching books</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-semibold">Students ({{ results.students|length }})</div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead><tr><th>Name</th><th>Email</th><th>Roll No</th><th>Active Loans</th></tr></thead>
+          <tbody>
+          {% for s in results.students %}
+            <tr><td><a href="{{ url_for('admin_student_detail', student_id=s.student_id) }}">{{ s.name }}</a></td>
+                <td>{{ s.email }}</td><td>{{ s.roll_no or '-' }}</td><td>{{ s.active_loans }}</td></tr>
+          {% else %}<tr><td colspan="4" class="text-center text-muted py-3">No matching students</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-semibold">Issued Books ({{ results.issued|length }})</div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead><tr><th>Book</th><th>Student</th><th>Due Date</th></tr></thead>
+          <tbody>
+          {% for i in results.issued %}
+            <tr><td>{{ i.title }}</td><td>{{ i.student_name }}</td><td>{{ i.due_date }}</td></tr>
+          {% else %}<tr><td colspan="3" class="text-center text-muted py-3">No matching issued books</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

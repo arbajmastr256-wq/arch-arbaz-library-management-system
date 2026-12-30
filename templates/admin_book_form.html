@@ -1,0 +1,43 @@
+{% extends "base_admin.html" %}
+{% block title %}{{ 'Edit' if book else 'Add' }} Book - LibraryMS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+<div class="col-lg-8">
+<div class="card border-0 shadow-sm">
+  <div class="card-header bg-white fw-semibold">
+    <i class="bi bi-book-{{ 'pencil' if book else 'plus' }} me-2"></i>{{ 'Edit Book' if book else 'Add New Book' }}
+  </div>
+  <div class="card-body">
+    <form method="post">
+      <div class="row g-3">
+        <div class="col-md-8"><label class="form-label">Title *</label>
+          <input name="title" class="form-control" value="{{ book.title if book else '' }}" required></div>
+        <div class="col-md-4"><label class="form-label">ISBN</label>
+          <input name="isbn" class="form-control" value="{{ book.isbn if book else '' }}"></div>
+        <div class="col-md-6"><label class="form-label">Author *</label>
+          <input name="author" class="form-control" value="{{ book.author if book else '' }}" required></div>
+        <div class="col-md-6"><label class="form-label">Publisher</label>
+          <input name="publisher" class="form-control" value="{{ book.publisher if book else '' }}"></div>
+        <div class="col-md-6"><label class="form-label">Category *</label>
+          <select name="category_id" class="form-select" required>
+            {% for c in categories %}
+              <option value="{{ c.category_id }}" {{ 'selected' if book and book.category_id==c.category_id }}>{{ c.category_name }}</option>
+            {% endfor %}
+          </select></div>
+        <div class="col-md-3"><label class="form-label">Total Copies *</label>
+          <input type="number" name="total_copies" class="form-control" min="1" value="{{ book.total_copies if book else 1 }}" required></div>
+        <div class="col-md-3"><label class="form-label">Available</label>
+          <input type="number" name="available" class="form-control" min="0" value="{{ book.available if book else (book.total_copies if book else 1) }}"></div>
+        <div class="col-md-6"><label class="form-label">Rack No.</label>
+          <input name="rack_no" class="form-control" value="{{ book.rack_no if book else '' }}"></div>
+      </div>
+      <div class="mt-4">
+        <button class="btn btn-primary"><i class="bi bi-save me-1"></i>Save</button>
+        <a href="{{ url_for('admin_books') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+</div>
+</div>
+{% endblock %}

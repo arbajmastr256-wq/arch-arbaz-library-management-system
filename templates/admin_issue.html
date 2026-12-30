@@ -1,0 +1,44 @@
+{% extends "base_admin.html" %}
+{% block title %}Issue Book - LibraryMS{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4"><i class="bi bi-box-arrow-up-right me-2"></i>Issue Book to Student</h4>
+<div class="row justify-content-center">
+<div class="col-lg-7">
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Select Student</label>
+        <select name="student_id" class="form-select" required>
+          <option value="">-- Choose student --</option>
+          {% for s in students %}
+            <option value="{{ s.student_id }}">{{ s.name }} ({{ s.roll_no or s.email }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Select Book (available copies only)</label>
+        <select name="book_id" class="form-select" required>
+          <option value="">-- Choose book --</option>
+          {% for b in books %}
+            <option value="{{ b.book_id }}">{{ b.title }} — {{ b.author }} [{{ b.available }} available, {{ b.category_name }}]</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Issue Date</label>
+          <input type="date" name="issue_date" class="form-control" value="{{ today or '' }}">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Due Date (14-day loan)</label>
+          <input type="date" name="due_date" class="form-control" value="{{ default_due }}">
+        </div>
+      </div>
+      <button class="btn btn-primary w-100 mt-4 py-2"><i class="bi bi-check-lg me-1"></i>Issue Book</button>
+    </form>
+  </div>
+</div>
+</div>
+</div>
+{% endblock %}
